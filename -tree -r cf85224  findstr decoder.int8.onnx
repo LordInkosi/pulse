@@ -1,0 +1,11 @@
+[33mcommit cf852244d37ebc2652977f32178a9257a502cd80[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: LordInkosi <lordinkosi@local>
+Date:   Sun Aug 2 13:37:14 2026 -0300
+
+    Initial commit
+
+[33mcommit c6333fc42de887fe0ba74ec0a416d21ce00fae88[m
+Author: LordInkosi <lordinkosi@local>
+Date:   Sun Aug 2 13:29:14 2026 -0300
+
+    Versão estável após refatoração de arquitetura e correção do playback

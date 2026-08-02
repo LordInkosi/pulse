@@ -1,0 +1,31 @@
+package com.musicplayer.premium.core.domain.model
+
+data class Song(
+    val id: Long,
+    val title: String,
+    val artist: String,
+    val album: String,
+    val albumId: Long = 0L,
+    val albumArtist: String? = null,
+    val trackNumber: Int = 0,
+    val discNumber: Int = 1,
+    val durationMs: Long = 0L,
+    val genre: String? = null,
+    val year: Int? = null,
+    val composer: String? = null,
+    val comment: String? = null,
+    val lyrics: String? = null,
+    val bpm: Int? = null,
+    val copyright: String? = null,
+    val format: AudioFormat = AudioFormat.UNKNOWN,
+    val bitrate: Int? = null,
+    val sampleRate: Int? = null,
+    val filePath: String = "",
+    val fileSize: Long = 0L,
+    val dateAdded: Long = 0L,
+    val dateModified: Long = 0L,
+    val playCount: Int = 0,
+    val lastPlayed: Long? = null,
+    val isFavorite: Boolean = false,
+    val coverArtPath: String? = null
+)
