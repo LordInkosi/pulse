@@ -20,7 +20,7 @@ import com.musicplayer.premium.core.media.player.PlaybackState
 import com.musicplayer.premium.core.media.service.MusicPlaybackService
 import com.musicplayer.premium.navigation.*
 import com.musicplayer.premium.ui.components.BottomNavigationBar
-import com.musicplayer.premium.ui.components.MiniPlayerBar
+import com.musicplayer.premium.core.ui.components.player.PulseMiniPlayer
 import com.musicplayer.premium.core.ui.theme.AppTheme
 import com.musicplayer.premium.core.ui.theme.MusicPlayerColors.Background
 import com.musicplayer.premium.viewmodel.PlayerViewModel
@@ -92,14 +92,25 @@ fun MainScreen(playerViewModel: PlayerViewModel = hiltViewModel()) {
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
             ) {
-                MiniPlayerBar(
-                    currentSong = currentSong,
-                    isPlaying = isPlaying,
-                    progress = progress,
-                    onPlayPauseClick = { playerViewModel.togglePlayPause() },
-                    onNextClick = { playerViewModel.skipToNext() },
-                    onBarClick = { navController.navigate(Player) }
-                )
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = currentSong != null,
+                    enter = androidx.compose.animation.slideInVertically(initialOffsetY = { it }),
+                    exit = androidx.compose.animation.slideOutVertically(targetOffsetY = { it })
+                ) {
+                    if (currentSong != null) {
+                        PulseMiniPlayer(
+                            title = currentSong.title,
+                            artist = currentSong.artist,
+                            coverArtPath = currentSong.coverArtPath,
+                            isPlaying = isPlaying,
+                            progress = progress,
+                            onPlayPause = { playerViewModel.togglePlayPause() },
+                            onNext = { playerViewModel.skipToNext() },
+                            onClick = { navController.navigate(Player) },
+                            modifier = Modifier.padding(horizontal = com.musicplayer.premium.core.ui.theme.PulseSpacing.M, vertical = com.musicplayer.premium.core.ui.theme.PulseSpacing.S)
+                        )
+                    }
+                }
 
                 BottomNavigationBar(navController = navController)
             }

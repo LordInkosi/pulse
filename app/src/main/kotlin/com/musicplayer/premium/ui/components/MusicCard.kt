@@ -43,7 +43,7 @@ fun MusicCard(
                 .border(0.5.dp, Gold.copy(alpha = 0.3f), RoundedCornerShape(14.dp)),
             contentAlignment = Alignment.Center
         ) {
-            MusicCoverImage(
+            com.musicplayer.premium.core.ui.components.PulseCoverImage(
                 coverArtPath = coverArtPath,
                 modifier = Modifier.fillMaxSize(),
                 iconSize = 40.dp

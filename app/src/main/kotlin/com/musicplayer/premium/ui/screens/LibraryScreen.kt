@@ -33,7 +33,7 @@ import com.musicplayer.premium.core.domain.model.Playlist
 import com.musicplayer.premium.core.domain.model.Song
 import com.musicplayer.premium.ui.components.EmptyMusicCard
 import com.musicplayer.premium.ui.components.MusicCard
-import com.musicplayer.premium.ui.components.MusicCoverImage
+
 import com.musicplayer.premium.core.ui.theme.*
 import com.musicplayer.premium.viewmodel.HomeViewModel
 import com.musicplayer.premium.viewmodel.LibraryViewModel
@@ -322,7 +322,7 @@ fun LibraryScreen(
                                             .clip(RoundedCornerShape(8.dp))
                                             .border(0.5.dp, GoldMuted, RoundedCornerShape(8.dp))
                                     ) {
-                                        MusicCoverImage(coverArtPath = song.coverArtPath, modifier = Modifier.fillMaxSize(), iconSize = 16.dp)
+                                        com.musicplayer.premium.core.ui.components.PulseCoverImage(coverArtPath = song.coverArtPath, modifier = Modifier.fillMaxSize(), iconSize = 16.dp)
                                     }
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Column(modifier = Modifier.weight(1f)) {
@@ -755,7 +755,7 @@ fun LibraryScreen(
                                             .border(0.5.dp, GoldMuted, RoundedCornerShape(12.dp)),
                                         contentAlignment = Alignment.Center
                                     ) {
-                                        MusicCoverImage(coverArtPath = song.coverArtPath, modifier = Modifier.fillMaxSize(), iconSize = 22.dp)
+                                        com.musicplayer.premium.core.ui.components.PulseCoverImage(coverArtPath = song.coverArtPath, modifier = Modifier.fillMaxSize(), iconSize = 22.dp)
                                     }
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Column(modifier = Modifier.weight(1f)) {
@@ -822,7 +822,7 @@ fun LibraryScreen(
                                                 .border(0.5.dp, GoldMuted, RoundedCornerShape(12.dp)),
                                             contentAlignment = Alignment.Center
                                         ) {
-                                            MusicCoverImage(
+                                            com.musicplayer.premium.core.ui.components.PulseCoverImage(
                                                 coverArtPath = song.coverArtPath,
                                                 modifier = Modifier.fillMaxSize(),
                                                 iconSize = 22.dp
@@ -987,7 +987,7 @@ fun LibraryScreen(
                                                 .border(1.dp, Gold, CircleShape),
                                             contentAlignment = Alignment.Center
                                         ) {
-                                            MusicCoverImage(
+                                            com.musicplayer.premium.core.ui.components.PulseCoverImage(
                                                 coverArtPath = artist.coverArtPath,
                                                 modifier = Modifier.fillMaxSize(),
                                                 iconSize = 28.dp

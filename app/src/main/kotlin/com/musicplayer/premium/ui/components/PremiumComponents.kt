@@ -270,7 +270,7 @@ fun ContinueListeningCard(
                         .border(0.5.dp, Gold.copy(alpha = 0.3f), RoundedCornerShape(14.dp)),
                     contentAlignment = Alignment.Center
                 ) {
-                    MusicCoverImage(
+                    com.musicplayer.premium.core.ui.components.PulseCoverImage(
                         coverArtPath = coverArtPath,
                         modifier = Modifier.fillMaxSize(),
                         iconSize = 28.dp
@@ -565,7 +565,7 @@ fun TopTrackRow(
                     .border(0.5.dp, GoldMuted, RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center
             ) {
-                MusicCoverImage(
+                com.musicplayer.premium.core.ui.components.PulseCoverImage(
                     coverArtPath = coverArtPath,
                     modifier = Modifier.fillMaxSize(),
                     iconSize = 20.dp

@@ -50,6 +50,7 @@ fun SettingsScreen(
     var autoScanEnabled by remember { mutableStateOf(true) }
 
     var showThemeDialog by remember { mutableStateOf(false) }
+    var showAboutDialog by remember { mutableStateOf(false) }
     var showRestartDialog by remember { mutableStateOf(false) }
     var showFolderDialog by remember { mutableStateOf(false) }
     var showCrossfadeDurationDialog by remember { mutableStateOf(false) }
@@ -102,6 +103,10 @@ fun SettingsScreen(
     )
 
     // Modal para Personalização de Tema & Cores
+    if (showAboutDialog) {
+        AboutInstitutionDialog(onDismiss = { showAboutDialog = false })
+    }
+
     if (showThemeDialog) {
         AlertDialog(
             onDismissRequest = { showThemeDialog = false },
@@ -633,16 +638,16 @@ fun SettingsScreen(
             }
         }
 
-        // Categoria 4: Sobre
+        // Categoria Institucional 
         item {
             Spacer(modifier = Modifier.height(12.dp))
-            SectionHeader(title = "Sobre o Pulse+", actionText = null)
+            SectionHeader(title = "Sobre o App", actionText = null)
             CardGroup {
                 SettingsClickRow(
                     icon = Icons.Default.Info,
-                    title = "Pulse+ Music Player Premium",
-                    subtitle = "Versão 1.0.0 Pro • Edição Audiófila Limitada",
-                    onClick = { }
+                    title = "Sobre o Pulse+",
+                    subtitle = "Informações institucionais, arquitetura e estatísticas.",
+                    onClick = { showAboutDialog = true }
                 )
             }
         }

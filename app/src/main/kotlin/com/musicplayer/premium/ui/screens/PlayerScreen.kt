@@ -26,7 +26,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.musicplayer.premium.core.domain.model.Song
 import com.musicplayer.premium.core.media.player.PlaybackState
 import com.musicplayer.premium.core.media.player.RepeatMode
-import com.musicplayer.premium.ui.components.MusicCoverImage
+
 import com.musicplayer.premium.core.ui.theme.*
 import com.musicplayer.premium.viewmodel.PlayerViewModel
 
@@ -178,7 +178,7 @@ fun PlayerScreen(
                 modifier = coverBoxModifier,
                 contentAlignment = Alignment.Center
             ) {
-                MusicCoverImage(
+                com.musicplayer.premium.core.ui.components.PulseCoverImage(
                     coverArtPath = song?.coverArtPath,
                     modifier = Modifier.fillMaxSize(),
                     iconSize = 80.dp
@@ -479,7 +479,7 @@ fun PlayerScreen(
                                         modifier = Modifier.size(40.dp).clip(RoundedCornerShape(8.dp)),
                                         contentAlignment = Alignment.Center
                                     ) {
-                                        MusicCoverImage(coverArtPath = queueSong.coverArtPath, modifier = Modifier.fillMaxSize(), iconSize = 18.dp)
+                                        com.musicplayer.premium.core.ui.components.PulseCoverImage(coverArtPath = queueSong.coverArtPath, modifier = Modifier.fillMaxSize(), iconSize = 18.dp)
                                     }
                                     Spacer(modifier = Modifier.width(10.dp))
                                     Column(modifier = Modifier.weight(1f)) {

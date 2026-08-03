@@ -222,7 +222,7 @@ fun SearchScreen(
                             .border(0.5.dp, GoldMuted, RoundedCornerShape(12.dp)),
                         contentAlignment = Alignment.Center
                     ) {
-                        com.musicplayer.premium.ui.components.MusicCoverImage(
+                        com.musicplayer.premium.core.ui.components.PulseCoverImage(
                             coverArtPath = song.coverArtPath,
                             modifier = Modifier.fillMaxSize(),
                             iconSize = 22.dp

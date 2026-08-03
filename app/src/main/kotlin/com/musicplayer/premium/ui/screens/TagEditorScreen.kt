@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.musicplayer.premium.core.domain.model.Song
-import com.musicplayer.premium.ui.components.MusicCoverImage
+
 import com.musicplayer.premium.core.ui.theme.*
 import com.musicplayer.premium.viewmodel.LibraryViewModel
 import com.musicplayer.premium.viewmodel.TagEditorState
@@ -256,7 +256,7 @@ fun TagEditorScreen(
                                     .border(0.5.dp, Gold, RoundedCornerShape(14.dp)),
                                 contentAlignment = Alignment.Center
                             ) {
-                                MusicCoverImage(coverArtPath = song.coverArtPath, modifier = Modifier.fillMaxSize(), iconSize = 28.dp)
+                                com.musicplayer.premium.core.ui.components.PulseCoverImage(coverArtPath = song.coverArtPath, modifier = Modifier.fillMaxSize(), iconSize = 28.dp)
                             }
 
                             Spacer(modifier = Modifier.width(14.dp))

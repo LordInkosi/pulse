@@ -107,3 +107,6 @@ val MusicPlayerTypography = Typography(
         letterSpacing = 0.5.sp
     )
 )
+
+val PulseTypography = MusicPlayerTypography
+val PremiumTypography = MusicPlayerTypography

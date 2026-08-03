@@ -10,10 +10,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.musicplayer.premium.ui.components.*
+import com.musicplayer.premium.core.ui.components.cards.*
+import com.musicplayer.premium.core.ui.components.layout.*
+import com.musicplayer.premium.ui.components.HomeHeader
+import com.musicplayer.premium.ui.components.ScanProgressModal
+import com.musicplayer.premium.ui.components.RequestAudioPermissionCard
+import com.musicplayer.premium.ui.components.RecommendationHeroCard
+import com.musicplayer.premium.ui.components.EmptyMusicCard
+import com.musicplayer.premium.ui.components.ContinueListeningCard
+import com.musicplayer.premium.ui.components.TopTrackRow
+import com.musicplayer.premium.ui.components.GenreChipCard
+import com.musicplayer.premium.ui.screens.formatMs
 import com.musicplayer.premium.core.ui.theme.*
 import com.musicplayer.premium.viewmodel.HomeViewModel
 import com.musicplayer.premium.viewmodel.PlayerViewModel
@@ -97,7 +107,7 @@ fun HomeScreen(
         // 3. Continuar Ouvindo (se existirem faixas escaneadas)
         if (allSongs.isNotEmpty()) {
             item {
-                SectionHeader(
+                PulseSectionHeader(
                     title = "Continuar Ouvindo",
                     actionText = "Ver tudo",
                     onActionClick = onNavigateToPlayer
@@ -130,7 +140,7 @@ fun HomeScreen(
         if (allSongs.isNotEmpty()) {
             item {
                 Spacer(modifier = Modifier.height(8.dp))
-                SectionHeader(
+                PulseSectionHeader(
                     title = "Adicionadas Recentemente (${allSongs.size})",
                     actionText = "Explorar",
                     onActionClick = onNavigateToLibrary
@@ -140,10 +150,9 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     itemsIndexed(allSongs.take(15)) { index, song ->
-                        MusicCard(
+                        PulseSongCard(
                             title = song.title,
-                            subtitle = song.artist,
-                            badgeText = song.format.name,
+                            artist = song.artist,
                             coverArtPath = song.coverArtPath,
                             onClick = {
                                 playerViewModel.playQueue(allSongs, index)
@@ -159,7 +168,7 @@ fun HomeScreen(
         if (favoritePlaylists.isNotEmpty()) {
             item {
                 Spacer(modifier = Modifier.height(8.dp))
-                SectionHeader(
+                PulseSectionHeader(
                     title = "Playlists Favoritas",
                     actionText = "Todas as Playlists",
                     onActionClick = onNavigateToLibrary
@@ -167,26 +176,7 @@ fun HomeScreen(
                 val playlistGradients = listOf(
                     listOf(Wine, SurfaceCharcoal),
                     listOf(Gold.copy(alpha = 0.8f), SurfaceCharcoal),
-                    listOf(# 1. Entrar na pasta do projeto
-                        cd caminho/do/projeto
-
-                    # 2. Inicializar o Git (caso ainda não exista)
-                git init
-
-                # 3. Adicionar todos os arquivos
-                git add .
-
-                # 4. Criar o primeiro commit
-                git commit -m "Initial commit"
-
-                # 5. Adicionar o repositório remoto
-                git remote add origin https://github.com/LordInkosi/pulse.git
-
-                # 6. Definir a branch principal
-                git branch -M main
-
-                # 7. Enviar para o GitHub
-                git push -u origin mainWineLight, SurfaceCharcoal),
+                    listOf(WineLight, SurfaceCharcoal),
                     listOf(GoldLight, SurfaceCharcoal)
                 )
                 LazyRow(
@@ -194,11 +184,11 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     itemsIndexed(favoritePlaylists) { index, playlist ->
-                        val gradient = playlistGradients[index % playlistGradients.size]
-                        PlaylistCard(
+                        val gradientColors = playlistGradients[index % playlistGradients.size]
+                        PulsePlaylistCard(
                             title = playlist.name,
                             songCount = playlist.songCount,
-                            gradientColors = gradient,
+                            gradient = Brush.verticalGradient(gradientColors),
                             onClick = onNavigateToLibrary
                         )
                     }
@@ -210,7 +200,7 @@ fun HomeScreen(
         if (dynamicArtists.isNotEmpty()) {
             item {
                 Spacer(modifier = Modifier.height(8.dp))
-                SectionHeader(
+                PulseSectionHeader(
                     title = "Artistas (${dynamicArtists.size})",
                     actionText = "Ver todos",
                     onActionClick = onNavigateToLibrary
@@ -220,7 +210,7 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     items(dynamicArtists) { artist ->
-                        ArtistAvatarCard(
+                        PulseArtistCard(
                             name = artist.name,
                             songCount = artist.songCount,
                             onClick = onNavigateToLibrary
@@ -234,7 +224,7 @@ fun HomeScreen(
         if (dynamicAlbums.isNotEmpty()) {
             item {
                 Spacer(modifier = Modifier.height(8.dp))
-                SectionHeader(
+                PulseSectionHeader(
                     title = "Álbuns (${dynamicAlbums.size})",
                     actionText = "Ver acervo",
                     onActionClick = onNavigateToLibrary
@@ -244,10 +234,9 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     items(dynamicAlbums) { album ->
-                        MusicCard(
+                        PulseAlbumCard(
                             title = album.title,
-                            subtitle = "${album.artist} • ${album.year ?: ""}",
-                            badgeText = "ÁLBUM",
+                            artist = "${album.artist} • ${album.year ?: ""}",
                             coverArtPath = album.coverArtPath,
                             onClick = onNavigateToLibrary
                         )
@@ -259,7 +248,7 @@ fun HomeScreen(
         // 8. Gêneros & Moods
         item {
             Spacer(modifier = Modifier.height(8.dp))
-            SectionHeader(
+            PulseSectionHeader(
                 title = "Gêneros & Estilos",
                 actionText = null
             )
@@ -281,7 +270,7 @@ fun HomeScreen(
         if (allSongs.isNotEmpty()) {
             item {
                 Spacer(modifier = Modifier.height(8.dp))
-                SectionHeader(
+                PulseSectionHeader(
                     title = "Mais Reproduzidas",
                     actionText = "Top Faixas",
                     onActionClick = onNavigateToLibrary

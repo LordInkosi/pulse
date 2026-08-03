@@ -1,10 +1,12 @@
-package com.musicplayer.premium.ui.components
+package com.musicplayer.premium.core.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -20,13 +22,24 @@ import com.musicplayer.premium.core.ui.theme.Gold
 import com.musicplayer.premium.core.ui.theme.SurfaceCharcoal
 import com.musicplayer.premium.core.ui.theme.Wine
 
+enum class CoverFallbackType {
+    SONG, ALBUM, ARTIST
+}
+
 @Composable
-fun MusicCoverImage(
+fun PulseCoverImage(
     coverArtPath: String?,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
-    iconSize: Dp = 24.dp
+    iconSize: Dp = 24.dp,
+    fallbackType: CoverFallbackType = CoverFallbackType.SONG
 ) {
+    val fallbackIcon = when (fallbackType) {
+        CoverFallbackType.SONG -> Icons.Default.MusicNote
+        CoverFallbackType.ALBUM -> Icons.Default.Album
+        CoverFallbackType.ARTIST -> Icons.Default.Person
+    }
+
     if (!coverArtPath.isNullOrBlank()) {
         SubcomposeAsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
@@ -42,7 +55,7 @@ fun MusicCoverImage(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Default.MusicNote,
+                        imageVector = fallbackIcon,
                         contentDescription = null,
                         tint = Gold,
                         modifier = Modifier.size(iconSize)
@@ -55,7 +68,7 @@ fun MusicCoverImage(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = Icons.Default.MusicNote,
+                        imageVector = fallbackIcon,
                         contentDescription = null,
                         tint = Gold.copy(alpha = 0.5f),
                         modifier = Modifier.size(iconSize)
@@ -69,7 +82,7 @@ fun MusicCoverImage(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.Default.MusicNote,
+                imageVector = fallbackIcon,
                 contentDescription = null,
                 tint = Gold,
                 modifier = Modifier.size(iconSize)
