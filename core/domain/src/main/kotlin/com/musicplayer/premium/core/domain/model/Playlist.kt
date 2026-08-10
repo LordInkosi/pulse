@@ -4,6 +4,7 @@ data class Playlist(
     val id: Long,
     val name: String,
     val description: String? = null,
+    val coverArtPath: String? = null,
     val isSmart: Boolean = false,
     val smartRules: SmartPlaylistRule? = null,
     val songCount: Int = 0,

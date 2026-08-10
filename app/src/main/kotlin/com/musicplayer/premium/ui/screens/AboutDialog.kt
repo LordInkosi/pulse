@@ -64,7 +64,7 @@ fun AboutInstitutionDialog(onDismiss: () -> Unit) {
                         .verticalScroll(rememberScrollState())
                         .padding(bottom = PulseSpacing.XXL)
                 ) {
-                    AboutSection("Versão", "${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})")
+                    AboutSection("Versão", "Pulse+ v2.5 Release A (Build ${BuildConfig.VERSION_CODE})")
                     
                     Spacer(modifier = Modifier.height(PulseSpacing.L))
                     
@@ -77,21 +77,21 @@ fun AboutInstitutionDialog(onDismiss: () -> Unit) {
                     
                     AboutSection(
                         "Módulos do Sistema",
-                        "• core:data\n• core:media\n• core:audio\n• core:ui\n• feature:library\n• feature:player\n• feature:backup"
+                        "• core:data\n• core:media\n• core:audio\n• core:ui\n• feature:library\n• feature:player\n• feature:playlist\n• feature:search\n• feature:backup"
                     )
                     
                     Spacer(modifier = Modifier.height(PulseSpacing.L))
                     
                     AboutSection(
                         "Recursos Principais",
-                        "✓ Reprodução em Background Resiliente\n✓ Suporte ReplayGain Automático\n✓ Equalizador com Bandas Customizadas\n✓ Backup Criptografado\n✓ Scanner Inteligente de Arquivos\n✓ Design System Pulse 2.0\n✓ Temas Dinâmicos (Material You, AMOLED, Glass, Noble, Shadow)"
+                        "✓ Reprodução em Background Resiliente\n✓ Suporte ReplayGain Automático\n✓ Equalizador com Bandas Customizadas\n✓ Backup Criptografado\n✓ Scanner Inteligente de Arquivos\n✓ Design System Pulse 2.0\n✓ Temas Dinâmicos\n✓ Hub de Playlists"
                     )
                     
                     Spacer(modifier = Modifier.height(PulseSpacing.L))
                     
                     AboutSection(
                         "Informações do Banco & Sistema",
-                        "Versão do Room: 1\nScanner: Otimizado (I/O transferido p/ IO Thread)"
+                        "Versão do Room: 3\nScanner: Otimizado (I/O transferido p/ IO Thread)"
                     )
 
                     Spacer(modifier = Modifier.height(PulseSpacing.L))

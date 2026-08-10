@@ -42,6 +42,9 @@ class ExoPlayerMusicPlayer @Inject constructor(
     private val _playerState = MutableStateFlow(PlayerState())
     override val playerState: StateFlow<PlayerState> = _playerState.asStateFlow()
 
+    private val _currentPosition = MutableStateFlow(0L)
+    override val currentPosition: StateFlow<Long> = _currentPosition.asStateFlow()
+
     private var currentQueue: List<Song> = emptyList()
     private var playbackStateJob: Job? = null
     private var sleepTimerJob: Job? = null
@@ -52,7 +55,7 @@ class ExoPlayerMusicPlayer @Inject constructor(
             while (_playerState.value.playbackState == PlaybackState.PLAYING) {
                 delay(10000L) // Persist every 10 seconds to avoid flash wear
                 val currentSongId = _playerState.value.currentSong?.id
-                val currentPos = _playerState.value.currentPosition
+                val currentPos = _currentPosition.value
                 if (currentSongId != null && currentSongId > 0L) {
                     try {
                         userPreferences.dataStore.edit { prefs ->
@@ -117,11 +120,12 @@ class ExoPlayerMusicPlayer @Inject constructor(
                             exoPlayer.seekTo(lastPosition)
                             exoPlayer.playWhenReady = false
 
+                            _currentPosition.value = lastPosition
+                            
                             _playerState.value = _playerState.value.copy(
                                 currentSong = song,
                                 currentQueueIndex = 0,
                                 queue = listOf(song),
-                                currentPosition = lastPosition,
                                 duration = if (song.durationMs > 0L) song.durationMs else exoPlayer.duration.coerceAtLeast(0L),
                                 playbackState = PlaybackState.PAUSED
                             )
@@ -137,8 +141,8 @@ class ExoPlayerMusicPlayer @Inject constructor(
         positionUpdateJob = scope.launch {
             while (exoPlayer.isPlaying) {
                 val currentPos = exoPlayer.currentPosition.coerceAtLeast(0L)
+                _currentPosition.value = currentPos
                 _playerState.value = _playerState.value.copy(
-                    currentPosition = currentPos,
                     duration = exoPlayer.duration.coerceAtLeast(0L)
                 )
                 delay(150L) // Reduces latency but saves state independently
@@ -236,10 +240,10 @@ class ExoPlayerMusicPlayer @Inject constructor(
         override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
             val index = exoPlayer.currentMediaItemIndex
             val song = currentQueue.getOrNull(index)
+            _currentPosition.value = 0L
             _playerState.value = _playerState.value.copy(
                 currentSong = song,
                 currentQueueIndex = index,
-                currentPosition = 0L,
                 duration = exoPlayer.duration.coerceAtLeast(0L)
             )
             song?.id?.let { savePlaybackState(it, 0L) }
@@ -256,10 +260,10 @@ class ExoPlayerMusicPlayer @Inject constructor(
         ) {
             val index = newPosition.mediaItemIndex
             val song = currentQueue.getOrNull(index)
+            _currentPosition.value = exoPlayer.currentPosition.coerceAtLeast(0L)
             _playerState.value = _playerState.value.copy(
                 currentSong = song,
-                currentQueueIndex = index,
-                currentPosition = exoPlayer.currentPosition.coerceAtLeast(0L)
+                currentQueueIndex = index
             )
         }
 
@@ -296,9 +300,9 @@ class ExoPlayerMusicPlayer @Inject constructor(
         stopPositionUpdater()
         exoPlayer.stop()
         exoPlayer.playWhenReady = false
+        _currentPosition.value = 0L
         _playerState.value = _playerState.value.copy(
             playbackState = PlaybackState.IDLE,
-            currentPosition = 0L,
             currentSong = null,
             currentQueueIndex = -1
         )
@@ -306,7 +310,7 @@ class ExoPlayerMusicPlayer @Inject constructor(
 
     override fun seekTo(positionMs: Long) {
         exoPlayer.seekTo(positionMs)
-        _playerState.value = _playerState.value.copy(currentPosition = positionMs)
+        _currentPosition.value = positionMs
         _playerState.value.currentSong?.id?.let { id ->
             savePlaybackState(id, positionMs)
         }
@@ -437,6 +441,15 @@ class ExoPlayerMusicPlayer @Inject constructor(
         val newQueue = currentQueue + song
         currentQueue = newQueue
         exoPlayer.addMediaItem(buildMediaItem(song))
+        _playerState.value = _playerState.value.copy(queue = newQueue)
+    }
+
+    override fun addSongsToQueue(songs: List<Song>) {
+        if (songs.isEmpty()) return
+        val newQueue = currentQueue + songs
+        currentQueue = newQueue
+        val mediaItems = songs.map { buildMediaItem(it) }
+        exoPlayer.addMediaItems(mediaItems)
         _playerState.value = _playerState.value.copy(queue = newQueue)
     }
 

@@ -3,6 +3,8 @@ package com.musicplayer.premium.core.data.di
 import android.content.Context
 import androidx.room.Room
 import com.musicplayer.premium.core.common.util.Constants
+import com.musicplayer.premium.core.data.local.MIGRATION_1_2
+import com.musicplayer.premium.core.data.local.MIGRATION_2_3
 import com.musicplayer.premium.core.data.local.MusicPlayerDatabase
 import com.musicplayer.premium.core.data.local.dao.*
 import com.musicplayer.premium.core.data.repository.*
@@ -56,6 +58,7 @@ object DatabaseModule {
             MusicPlayerDatabase::class.java,
             Constants.DATABASE_NAME
         )
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
             .fallbackToDestructiveMigration()
             .build()
     }

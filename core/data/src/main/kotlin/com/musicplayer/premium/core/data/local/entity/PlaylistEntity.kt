@@ -9,6 +9,7 @@ data class PlaylistEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
     val description: String? = null,
+    @ColumnInfo(name = "cover_art_path") val coverArtPath: String? = null,
     @ColumnInfo(name = "is_smart") val isSmart: Boolean = false,
     @ColumnInfo(name = "smart_rules_json") val smartRulesJson: String? = null,
     @ColumnInfo(name = "song_count") val songCount: Int = 0,

@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.musicplayer.premium.ui.components.GenreChipCard
-import com.musicplayer.premium.ui.components.SectionHeader
+import com.musicplayer.premium.core.ui.components.layout.PulseSectionHeader
 import com.musicplayer.premium.core.ui.theme.*
 import com.musicplayer.premium.viewmodel.LibraryViewModel
 import com.musicplayer.premium.viewmodel.PlayerViewModel
@@ -49,14 +49,16 @@ fun SearchScreen(
         }
     }
 
-    val categories = listOf(
-        Pair("Synthwave & Cyber", Gold),
-        Pair("Jazz Noir & Lounge", Wine),
-        Pair("Symphonic Classical", GoldLight),
-        Pair("Lo-Fi Beats & Chill", WineLight),
-        Pair("Deep House & EDM", Gold),
-        Pair("Hi-Res Audiophile", SurfaceCharcoal)
-    )
+    val categories = remember {
+        listOf(
+            Pair("Synthwave & Cyber", Gold),
+            Pair("Jazz Noir & Lounge", Wine),
+            Pair("Symphonic Classical", GoldLight),
+            Pair("Lo-Fi Beats & Chill", WineLight),
+            Pair("Deep House & EDM", Gold),
+            Pair("Hi-Res Audiophile", SurfaceCharcoal)
+        )
+    }
 
     LazyColumn(
         modifier = Modifier
@@ -132,7 +134,7 @@ fun SearchScreen(
         // Buscas Recentes
         if (query.isEmpty() && recentSearches.isNotEmpty()) {
             item {
-                SectionHeader(
+                PulseSectionHeader(
                     title = "Buscas Recentes",
                     actionText = "Limpar histórico",
                     onActionClick = { recentSearches.clear() }
@@ -172,7 +174,7 @@ fun SearchScreen(
         if (query.isEmpty()) {
             item {
                 Spacer(modifier = Modifier.height(12.dp))
-                SectionHeader(title = "Navegar por Categoria", actionText = null)
+                PulseSectionHeader(title = "Navegar por Categoria")
                 LazyRow(
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -191,9 +193,8 @@ fun SearchScreen(
         // Resultados da Busca
         item {
             Spacer(modifier = Modifier.height(12.dp))
-            SectionHeader(
-                title = if (query.isEmpty()) "Músicas Encontradas (${filteredSongs.size})" else "Resultados (${filteredSongs.size})",
-                actionText = null
+            PulseSectionHeader(
+                title = if (query.isEmpty()) "Músicas Encontradas (${filteredSongs.size})" else "Resultados (${filteredSongs.size})"
             )
         }
 

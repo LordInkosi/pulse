@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.Flow
 interface PlaylistRepository {
     fun getAllPlaylists(): Flow<List<Playlist>>
     fun getPlaylistById(id: Long): Flow<Playlist?>
-    fun getSongsForPlaylist(playlistId: Long): Flow<List<Long>>
+    fun getSongsForPlaylist(playlistId: Long): Flow<List<com.musicplayer.premium.core.domain.model.Song>>
     suspend fun createPlaylist(name: String, description: String? = null): Long
     suspend fun updatePlaylist(playlist: Playlist)
     suspend fun deletePlaylist(playlistId: Long)

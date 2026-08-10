@@ -101,13 +101,7 @@ class LibraryViewModel @Inject constructor(
     }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     fun getSongsForPlaylist(playlistId: Long): Flow<List<Song>> {
-        return combine(
-            playlistRepository.getSongsForPlaylist(playlistId),
-            songRepository.getAllSongs()
-        ) { songIds, songs ->
-            val songMap = songs.associateBy { it.id }
-            songIds.mapNotNull { songMap[it] }
-        }
+        return playlistRepository.getSongsForPlaylist(playlistId)
     }
 
     fun setSortOption(option: SortOption) {
@@ -140,6 +134,15 @@ class LibraryViewModel @Inject constructor(
         }
     }
 
+    fun playPlaylist(playlistId: Long, playerViewModel: PlayerViewModel) {
+        viewModelScope.launch {
+            val songs = playlistRepository.getSongsForPlaylist(playlistId).firstOrNull() ?: emptyList()
+            if (songs.isNotEmpty()) {
+                playerViewModel.playQueue(songs, 0)
+            }
+        }
+    }
+
     fun addSongsToPlaylist(playlistId: Long, songIds: List<Long>) {
         if (songIds.isEmpty()) return
         viewModelScope.launch {
@@ -156,6 +159,14 @@ class LibraryViewModel @Inject constructor(
     fun toggleFavorite(song: Song) {
         viewModelScope.launch {
             songRepository.updateFavorite(song.id, !song.isFavorite)
+        }
+    }
+
+    fun createPlaylist(name: String) {
+        viewModelScope.launch {
+            if (name.isNotBlank()) {
+                playlistRepository.createPlaylist(name)
+            }
         }
     }
 }

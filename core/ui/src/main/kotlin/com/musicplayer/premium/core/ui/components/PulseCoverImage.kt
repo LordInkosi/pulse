@@ -2,6 +2,7 @@ package com.musicplayer.premium.core.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Album
@@ -18,9 +19,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import coil.request.ImageRequest
-import com.musicplayer.premium.core.ui.theme.Gold
-import com.musicplayer.premium.core.ui.theme.SurfaceCharcoal
-import com.musicplayer.premium.core.ui.theme.Wine
+import com.musicplayer.premium.core.ui.theme.PulseTheme
 
 enum class CoverFallbackType {
     SONG, ALBUM, ARTIST
@@ -51,26 +50,26 @@ fun PulseCoverImage(
             modifier = modifier,
             error = {
                 Box(
-                    modifier = modifier.background(Brush.linearGradient(listOf(Wine, SurfaceCharcoal))),
+                    modifier = Modifier.fillMaxSize().background(Brush.linearGradient(listOf(PulseTheme.colors.secondaryAccent, PulseTheme.colors.surfaceCharcoal))),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = fallbackIcon,
                         contentDescription = null,
-                        tint = Gold,
+                        tint = PulseTheme.colors.primaryAccent,
                         modifier = Modifier.size(iconSize)
                     )
                 }
             },
             loading = {
                 Box(
-                    modifier = modifier.background(Brush.linearGradient(listOf(Wine, SurfaceCharcoal))),
+                    modifier = Modifier.fillMaxSize().background(Brush.linearGradient(listOf(PulseTheme.colors.secondaryAccent, PulseTheme.colors.surfaceCharcoal))),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = fallbackIcon,
                         contentDescription = null,
-                        tint = Gold.copy(alpha = 0.5f),
+                        tint = PulseTheme.colors.primaryAccent.copy(alpha = 0.5f),
                         modifier = Modifier.size(iconSize)
                     )
                 }
@@ -78,13 +77,13 @@ fun PulseCoverImage(
         )
     } else {
         Box(
-            modifier = modifier.background(Brush.linearGradient(listOf(Wine, SurfaceCharcoal))),
+            modifier = modifier.background(Brush.linearGradient(listOf(PulseTheme.colors.secondaryAccent, PulseTheme.colors.surfaceCharcoal))),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = fallbackIcon,
                 contentDescription = null,
-                tint = Gold,
+                tint = PulseTheme.colors.primaryAccent,
                 modifier = Modifier.size(iconSize)
             )
         }

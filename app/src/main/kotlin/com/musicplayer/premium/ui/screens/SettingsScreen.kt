@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.musicplayer.premium.core.domain.repository.ThemeMode
-import com.musicplayer.premium.ui.components.SectionHeader
+import com.musicplayer.premium.core.ui.components.layout.PulseSectionHeader
 import com.musicplayer.premium.core.ui.theme.*
 import com.musicplayer.premium.viewmodel.SettingsViewModel
 import java.io.File
@@ -41,7 +41,6 @@ data class ColorOption(val name: String, val hex: String, val color: Color)
 
 @Composable
 fun SettingsScreen(
-    onNavigateToBackup: () -> Unit = {},
     onNavigateToTools: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
@@ -423,7 +422,7 @@ fun SettingsScreen(
 
         // Categoria 1: Motor de Áudio Hi-Res
         item {
-            SectionHeader(title = "Motor de Áudio & Qualidade", actionText = null)
+            PulseSectionHeader(title = "Motor de Áudio & Qualidade")
             CardGroup {
                 SettingsSwitchRow(
                     icon = Icons.Default.HighQuality,
@@ -562,7 +561,7 @@ fun SettingsScreen(
         // Categoria 2: Biblioteca & Scanner
         item {
             Spacer(modifier = Modifier.height(12.dp))
-            SectionHeader(title = "Biblioteca & Escaneamento", actionText = null)
+            PulseSectionHeader(title = "Biblioteca & Escaneamento")
             CardGroup {
                 SettingsSwitchRow(
                     icon = Icons.Default.FolderZip,
@@ -604,13 +603,13 @@ fun SettingsScreen(
         // Categoria 3: Backup & Sistema
         item {
             Spacer(modifier = Modifier.height(12.dp))
-            SectionHeader(title = "Backup & Personalização", actionText = null)
+            PulseSectionHeader(title = "Backup & Personalização")
             CardGroup {
                 SettingsClickRow(
                     icon = Icons.Default.Backup,
                     title = "Backup da Biblioteca & Playlists",
-                    subtitle = "Exportar ou restaurar arquivo criptografado de dados",
-                    onClick = onNavigateToBackup
+                    subtitle = "Em breve",
+                    onClick = { }
                 )
 
                 HorizontalDivider(color = GoldMuted, thickness = 0.5.dp)
@@ -627,7 +626,7 @@ fun SettingsScreen(
         // Categoria 5: Ferramentas
         item {
             Spacer(modifier = Modifier.height(12.dp))
-            SectionHeader(title = "Ferramentas Avançadas", actionText = null)
+            PulseSectionHeader(title = "Ferramentas Avançadas")
             CardGroup {
                 SettingsClickRow(
                     icon = Icons.Default.Tune,
@@ -641,7 +640,7 @@ fun SettingsScreen(
         // Categoria Institucional 
         item {
             Spacer(modifier = Modifier.height(12.dp))
-            SectionHeader(title = "Sobre o App", actionText = null)
+            PulseSectionHeader(title = "Sobre o App")
             CardGroup {
                 SettingsClickRow(
                     icon = Icons.Default.Info,

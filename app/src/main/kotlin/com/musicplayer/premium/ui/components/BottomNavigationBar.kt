@@ -26,7 +26,7 @@ data class NavItem(val route: Any, val label: String, val icon: ImageVector)
 fun BottomNavigationBar(navController: NavHostController) {
     val items = listOf(
         NavItem(Home, "Início", Icons.Default.Home),
-        NavItem(Library, "Biblioteca", Icons.Default.LibraryMusic),
+        NavItem(Library(), "Biblioteca", Icons.Default.LibraryMusic),
         NavItem(Search, "Buscar", Icons.Default.Search),
         NavItem(Settings, "Ajustes", Icons.Default.Settings)
     )
@@ -35,10 +35,10 @@ fun BottomNavigationBar(navController: NavHostController) {
         modifier = Modifier
             .border(
                 width = 0.5.dp,
-                color = GoldMuted,
-                shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
+                color = PulseTheme.colors.primaryAccent.copy(alpha = 0.3f), // Sem equivalente exato para borda no color palette superior, fallback nativo baseado em primary
+                shape = RoundedCornerShape(topStart = PulseSpacing.L, topEnd = PulseSpacing.L)
             ),
-        color = CardBackground,
+        color = PulseTheme.colors.cardBackground,
         tonalElevation = 12.dp
     ) {
         NavigationBar(
@@ -62,17 +62,18 @@ fun BottomNavigationBar(navController: NavHostController) {
                         }
                     },
                     colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = Gold,
-                        selectedTextColor = Gold,
-                        unselectedIconColor = TextSecondary,
-                        unselectedTextColor = TextSecondary,
-                        indicatorColor = Gold.copy(alpha = 0.15f)
+                        selectedIconColor = PulseTheme.colors.primaryAccent,
+                        selectedTextColor = PulseTheme.colors.primaryAccent,
+                        unselectedIconColor = PulseTheme.colors.textSecondary,
+                        unselectedTextColor = PulseTheme.colors.textSecondary,
+                        indicatorColor = PulseTheme.colors.primaryAccent.copy(alpha = 0.15f)
                     ),
                     label = {
                         Text(
                             text = item.label,
-                            fontSize = 11.sp,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                            style = PulseTypography.labelMedium.copy(
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                            )
                         )
                     },
                     icon = {

@@ -37,9 +37,8 @@ class BackupEngine @Inject constructor(
             val playlists = playlistRepository.getAllPlaylists().first()
 
             val backupPlaylists = playlists.map { playlist ->
-                val songIds = playlistRepository.getSongsForPlaylist(playlist.id).first()
-                val songMap = allSongs.associateBy { it.id }
-                val songPaths = songIds.mapNotNull { songMap[it]?.filePath }
+                val songs = playlistRepository.getSongsForPlaylist(playlist.id).first()
+                val songPaths = songs.map { it.filePath }
                 BackupPlaylist(
                     id = playlist.id,
                     name = playlist.name,

@@ -16,6 +16,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.filled.Close
 import com.musicplayer.premium.core.ui.components.buttons.PulseIconButton
 import com.musicplayer.premium.core.ui.components.PulseCoverImage
 import com.musicplayer.premium.core.ui.theme.*
@@ -30,6 +31,7 @@ fun PulseMiniPlayer(
     onPlayPause: () -> Unit,
     onNext: () -> Unit,
     onClick: () -> Unit,
+    onClose: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -88,6 +90,11 @@ fun PulseMiniPlayer(
                 icon = Icons.Default.SkipNext,
                 onClick = onNext,
                 tint = PulseTheme.colors.textPrimary
+            )
+            PulseIconButton(
+                icon = Icons.Default.Close,
+                onClick = onClose,
+                tint = PulseTheme.colors.textSecondary
             )
         }
     }

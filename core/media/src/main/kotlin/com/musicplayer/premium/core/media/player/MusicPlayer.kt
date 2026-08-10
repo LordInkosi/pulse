@@ -11,7 +11,6 @@ enum class PlaybackState {
 data class PlayerState(
     val currentSong: Song? = null,
     val playbackState: PlaybackState = PlaybackState.IDLE,
-    val currentPosition: Long = 0L,
     val duration: Long = 0L,
     val queue: List<Song> = emptyList(),
     val currentQueueIndex: Int = -1,
@@ -27,6 +26,7 @@ enum class RepeatMode { NONE, ONE, ALL }
 
 interface MusicPlayer {
     val playerState: StateFlow<PlayerState>
+    val currentPosition: StateFlow<Long>
 
     fun prepare(song: Song)
     fun play()
@@ -37,6 +37,7 @@ interface MusicPlayer {
     fun skipToPrevious()
     fun setQueue(songs: List<Song>, startIndex: Int = 0)
     fun addToQueue(song: Song)
+    fun addSongsToQueue(songs: List<Song>)
     fun playNext(song: Song)
     fun playQueueIndex(index: Int)
     fun removeFromQueue(index: Int)

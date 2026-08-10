@@ -6,6 +6,7 @@ import com.musicplayer.premium.core.data.local.entity.PlaylistSongEntity
 import com.musicplayer.premium.core.domain.model.Playlist
 import com.musicplayer.premium.core.domain.model.FavoriteType
 import com.musicplayer.premium.core.domain.repository.PlaylistRepository
+import com.musicplayer.premium.core.data.mapper.toDomainModels
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -25,8 +26,10 @@ class PlaylistRepositoryImpl @Inject constructor(
     override fun getPlaylistById(id: Long): Flow<Playlist?> =
         playlistDao.getPlaylistById(id).map { it?.toDomainModel() }
 
-    override fun getSongsForPlaylist(playlistId: Long): Flow<List<Long>> =
-        playlistDao.getSongIdsForPlaylist(playlistId)
+    override fun getSongsForPlaylist(playlistId: Long): Flow<List<com.musicplayer.premium.core.domain.model.Song>> =
+        playlistDao.getSongsForPlaylist(playlistId).map { entities ->
+            entities.toDomainModels()
+        }
 
     override suspend fun createPlaylist(name: String, description: String?): Long {
         val entity = PlaylistEntity(
@@ -47,6 +50,9 @@ class PlaylistRepositoryImpl @Inject constructor(
     }
 
     override suspend fun addSongToPlaylist(playlistId: Long, songId: Long, position: Int?) {
+        val existingIds = playlistDao.getSongIdsForPlaylist(playlistId).first()
+        if (existingIds.contains(songId)) return
+
         val pos = position ?: playlistDao.getSongCount(playlistId)
         val entry = PlaylistSongEntity(
             playlistId = playlistId,
@@ -58,9 +64,13 @@ class PlaylistRepositoryImpl @Inject constructor(
     }
 
     override suspend fun addSongsToPlaylist(playlistId: Long, songIds: List<Long>) {
+        val existingIds = playlistDao.getSongIdsForPlaylist(playlistId).first().toSet()
+        val filteredSongIds = songIds.filter { !existingIds.contains(it) }.distinct()
+        if (filteredSongIds.isEmpty()) return
+
         val startPos = playlistDao.getSongCount(playlistId)
         val timestamp = System.currentTimeMillis()
-        val entries = songIds.mapIndexed { index, songId ->
+        val entries = filteredSongIds.mapIndexed { index, songId ->
             PlaylistSongEntity(
                 playlistId = playlistId,
                 songId = songId,
@@ -76,8 +86,19 @@ class PlaylistRepositoryImpl @Inject constructor(
     }
 
     override suspend fun reorderPlaylist(playlistId: Long, songIds: List<Long>) {
-        songIds.forEachIndexed { index, songId ->
-            playlistDao.updateSongPosition(playlistId, songId, index)
+        // Clear all entries and re-insert to preserve exact specified order and duplicates
+        playlistDao.clearPlaylist(playlistId)
+        if (songIds.isNotEmpty()) {
+            val timestamp = System.currentTimeMillis()
+            val entries = songIds.mapIndexed { index, songId ->
+                PlaylistSongEntity(
+                    playlistId = playlistId,
+                    songId = songId,
+                    position = index,
+                    dateAdded = timestamp
+                )
+            }
+            playlistDao.addSongsToPlaylist(entries)
         }
     }
 
@@ -130,6 +151,7 @@ private fun PlaylistEntity.toDomainModel() = Playlist(
     id = id,
     name = name,
     description = description,
+    coverArtPath = coverArtPath,
     isSmart = isSmart,
     songCount = songCount,
     durationMs = durationMs,
@@ -143,6 +165,7 @@ private fun Playlist.toEntity() = PlaylistEntity(
     id = id,
     name = name,
     description = description,
+    coverArtPath = coverArtPath,
     isSmart = isSmart,
     songCount = songCount,
     durationMs = durationMs,
